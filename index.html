@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asadel Hakam Setyadi</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0f0f0f;
+      color: #f5f5f5;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      border-bottom: 1px solid #333;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #ccc;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 1px;
+      bottom: -5px;
+      left: 0;
+      background: white;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    .hero {
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    /* HOVER ANIMATION H2 */
+    .hero h2:hover {
+      transform: scale(1.1) rotate(-1deg);
+      text-shadow: 0 0 10px #fff, 0 0 20px #aaa;
+    }
+
+    .hero p {
+      color: #aaa;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: 1px solid #fff;
+      color: #fff;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #fff;
+      color: #000;
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 80px 50px;
+      border-top: 1px solid #222;
+    }
+
+    .about, .projects {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+
+    /* GLOBAL H2 HOVER EFFECT */
+    h2:hover {
+      letter-spacing: 2px;
+      color: #fff;
+    }
+
+    .projects .card {
+      border: 1px solid #333;
+      padding: 20px;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    .projects .card:hover {
+      background: #1a1a1a;
+      transform: translateY(-5px) scale(1.02);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid #333;
+      color: #777;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav a {
+        margin: 10px 10px 0 0;
+      }
+
+      .hero h2 {
+        font-size: 32px;
+      }
+
+      section {
+        padding: 60px 20px;
+      }
+    }
+
+    /* SCROLL ANIMATION */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ASADEL HAKAM SETYADI</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Halo, Saya Asadel</h2>
+    <p>Membangun project kreatif dengan desain minimalis</p>
+    <a href="#projects" class="btn">Lihat Project</a>
+  </section>
+
+  <section id="about" class="about fade-up">
+    <h2>Tentang Saya</h2>
+    <p>Saya adalah developer yang fokus pada pembuatan aplikasi dan website dengan desain clean dan modern. Saya suka membuat sistem yang efisien dan mudah digunakan.</p>
+  </section>
+
+  <section id="projects" class="projects fade-up">
+    <h2>Project</h2>
+
+    <div class="card">
+      <h3>Project 1</h3>
+      <p>Deskripsi singkat project kamu.</p>
+    </div>
+
+    <div class="card">
+      <h3>Project 2</h3>
+      <p>Deskripsi singkat project kamu.</p>
+    </div>
+
+  </section>
+
+  <section id="contact" class="about fade-up">
+    <h2>Contact</h2>
+    <p>Email: kamu@email.com</p>
+  </section>
+
+  <footer>
+    <p>© 2026 Asadel Hakam Setyadi</p>
+  </footer>
+
+  <script>
+    const elements = document.querySelectorAll('.fade-up');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    });
+
+    elements.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
